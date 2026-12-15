@@ -89,6 +89,7 @@ function App() {
   const refreshFarms = async () => setFarms(await api<Farm[]>("/farms/"));
 
   async function signIn(username: string, password: string) {
+    setShowLanding(false);
     setAuthError("");
     const tokens = await api<{ access: string; refresh: string }>("/auth/token/", {
       method: "POST", body: JSON.stringify({ username, password }),
@@ -99,14 +100,14 @@ function App() {
   }
 
   async function register(data: Record<string, string>) {
+    setShowLanding(false);
+    setAuthError("");
     const tokens = await api<{ access: string; refresh: string; user: User }>("/auth/register/", {
       method: "POST", body: JSON.stringify(data),
     });
     localStorage.setItem("agri_access", tokens.access);
     localStorage.setItem("agri_refresh", tokens.refresh);
     await loadWorkspace();
-    // If loadWorkspace failed silently (server unreachable), user is still null
-    // — force a reload so the tokens are picked up fresh.
     if (!localStorage.getItem("agri_access")) {
       throw new Error("Account created but we could not load your workspace. Please sign in.");
     }
