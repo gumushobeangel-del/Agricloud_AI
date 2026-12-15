@@ -9,9 +9,6 @@ requests>=2.32,<3.0
 python-dotenv>=1.0,<2.0
 Pillow>=10.4,<14.0
 inference-sdk
-python-dotenv
 gunicorn>=23.0,<24.0
 whitenoise>=6.7,<7.0
-
-cloudinary
-django-cloudinary-storage
+cloudinary>=1.36,<2.0
