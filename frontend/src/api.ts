@@ -220,9 +220,11 @@ export class ApiError extends Error {
   }
 }
 
-// Paths that never need an Authorization header and must never trigger a token
-// refresh attempt. Sending stale tokens to these endpoints can produce confusing
-// 401 / 500 errors that bubble up as sign-in failures.
+// In development, Vite proxies /api → localhost:8000.
+// In production (Vercel), set VITE_API_BASE_URL to the Render backend URL
+// e.g. https://agricloud-ai.onrender.com
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "";
+
 const PUBLIC_PATHS = ["/auth/token/", "/auth/register/", "/auth/token/refresh/", "/auth/password-reset/"];
 
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -232,14 +234,14 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
     const headers = new Headers(options.headers);
     if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
     if (token && !isPublic) headers.set("Authorization", `Bearer ${token}`);
-    return fetch(`/api${path}`, { ...options, headers });
+    return fetch(`${API_BASE}/api${path}`, { ...options, headers });
   };
 
   let response = await send(isPublic ? null : localStorage.getItem("agri_access"));
 
   // Only attempt a token refresh for protected endpoints that return 401.
   if (!isPublic && response.status === 401 && localStorage.getItem("agri_refresh")) {
-    const refreshResponse = await fetch("/api/auth/token/refresh/", {
+    const refreshResponse = await fetch(`${API_BASE}/api/auth/token/refresh/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refresh: localStorage.getItem("agri_refresh") }),

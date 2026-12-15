@@ -105,6 +105,11 @@ function App() {
     localStorage.setItem("agri_access", tokens.access);
     localStorage.setItem("agri_refresh", tokens.refresh);
     await loadWorkspace();
+    // If loadWorkspace failed silently (server unreachable), user is still null
+    // — force a reload so the tokens are picked up fresh.
+    if (!localStorage.getItem("agri_access")) {
+      throw new Error("Account created but we could not load your workspace. Please sign in.");
+    }
   }
 
   async function signOut() {

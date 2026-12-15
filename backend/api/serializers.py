@@ -48,6 +48,22 @@ class RegisterSerializer(serializers.ModelSerializer):
         model = User
         fields = ("username", "email", "password", "first_name", "last_name", "district", "phone")
 
+    def validate_username(self, value):
+        if User.objects.filter(username__iexact=value).exists():
+            raise serializers.ValidationError(
+                "That username is already taken. Please choose a different one, "
+                "or sign in if you already have an account."
+            )
+        return value
+
+    def validate_email(self, value):
+        if User.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError(
+                "An account with that email address already exists. "
+                "Please sign in instead, or use a different email."
+            )
+        return value
+
     def validate_password(self, value):
         validate_password(value)
         return value
