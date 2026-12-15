@@ -54,14 +54,20 @@ function App() {
       setUser(current);
       setPage(current.role === "admin" ? "admin" : "overview");
     } catch (error) {
-      // Always clear stale tokens on any auth or server error.
-      localStorage.removeItem("agri_access");
-      localStorage.removeItem("agri_refresh");
+      // Only clear tokens on auth failure (401), not on network errors (status 0)
+      // or server errors (5xx) — those are transient and the tokens are still valid.
+      const status = error instanceof ApiError ? error.status : -1;
+      if (status === 401) {
+        localStorage.removeItem("agri_access");
+        localStorage.removeItem("agri_refresh");
+      }
       setUser(null);
-      // Only surface a message for server errors. A 401 just means the session
-      // expired — the user will sign in again without seeing a confusing error.
-      if (error instanceof ApiError && error.status >= 500) {
+      if (status >= 500) {
         setAuthError("The server is temporarily unavailable. Please try signing in again.");
+      } else if (status === 0) {
+        setAuthError("Cannot reach the server. Please check your connection.");
+      } else if (status !== 401) {
+        setAuthError(error instanceof Error ? error.message : "Unable to load your account.");
       } else {
         setAuthError("");
       }
@@ -107,10 +113,19 @@ function App() {
     });
     localStorage.setItem("agri_access", tokens.access);
     localStorage.setItem("agri_refresh", tokens.refresh);
-    await loadWorkspace();
-    if (!localStorage.getItem("agri_access")) {
-      throw new Error("Account created but we could not load your workspace. Please sign in.");
+    // Try up to 3 times to load the workspace — the Render backend may need
+    // a moment to wake up after the registration request.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await loadWorkspace();
+      if (localStorage.getItem("agri_access")) return; // success
+      // Wait before retrying
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      // Restore tokens for the retry (loadWorkspace clears them on failure)
+      localStorage.setItem("agri_access", tokens.access);
+      localStorage.setItem("agri_refresh", tokens.refresh);
     }
+    // All retries failed — still show a helpful message
+    throw new Error("Account created! The server is waking up. Please sign in with your new credentials.");
   }
 
   async function signOut() {
