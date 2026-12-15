@@ -1226,6 +1226,131 @@ select option { color: #111827; background: var(--surface); }
   .feature-placeholder { min-height: 300px; }
 }
 
+/* ── SMALL MOBILE (max 480px) ────────────── */
+@media (max-width: 480px) {
+  body { min-width: 320px; }
+  .content { padding: 16px 12px 28px; }
+  .topbar { height: 56px; padding: 0 12px; gap: 8px; }
+
+  /* metric cards stack vertically */
+  .metric-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .metric-card { min-height: 108px; padding: 12px; }
+  .metric-value { font-size: 20px; }
+  .metric-label { font-size: 10px; }
+
+  /* dashboard */
+  .dashboard-heading h1 { font-size: 20px; letter-spacing: -.4px; }
+  .dashboard-overview-grid { grid-template-columns: 1fr; gap: 10px; }
+  .dashboard-right-stack { gap: 10px; }
+  .hero-strip { grid-template-columns: 1fr; min-height: auto; }
+  .hero-image { display: none; }
+  .hero-copy h2 { font-size: 19px; }
+  .hero-copy { padding: 16px; }
+  .farm-hero { min-height: 160px; padding: 18px 16px; }
+  .farm-hero-copy h1 { font-size: 22px; }
+  .farm-network-card { display: none; }
+  .reference-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* farm cards */
+  .farm-card-grid { grid-template-columns: 1fr; gap: 10px; }
+  .farm-card-art { min-height: 85px; }
+  .farm-card-body { padding: 12px; }
+
+  /* forms */
+  .form-grid { grid-template-columns: 1fr; gap: 10px; }
+  .farm-form { padding: 16px; }
+
+  /* weather */
+  .forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .forecast-day { padding: 8px 6px; }
+  .forecast-temperatures b { font-size: 13px; }
+  .current-weather-stats { grid-template-columns: 1fr 1fr; }
+  .current-weather-summary strong { font-size: 24px; }
+  .data-banner { font-size: 9px; flex-wrap: wrap; gap: 6px; }
+  .full-panel .chart-wrap { height: 170px; }
+
+  /* advisor / planting */
+  .advisor-layout { grid-template-columns: 1fr; gap: 10px; }
+  .advisor-form { padding: 16px; }
+  .guidance-card { padding: 16px; }
+  .guidance-copy { padding: 10px; }
+
+  /* irrigation */
+  .irrigation-days { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .irrigation-day { padding: 8px; }
+  .irrigation-metrics .metric-card { min-height: 100px; }
+  .irrigation-result { padding: 14px; }
+
+  /* yield */
+  .yield-controls { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+  .yield-content-grid { grid-template-columns: 1fr; gap: 10px; }
+  .yield-risk-list { grid-template-columns: 1fr; gap: 10px; }
+  .harvest-entry { padding: 14px; }
+
+  /* market */
+  .market-controls { gap: 8px; }
+  .market-price-grid { grid-template-columns: 1fr; gap: 10px; }
+  .opportunity-grid { grid-template-columns: 1fr; gap: 10px; }
+  .market-trend-panel .chart-wrap { height: 180px; }
+  .market-price-card { padding: 12px; }
+
+  /* disease */
+  .feature-form { padding: 16px; }
+  .disease-result { padding: 16px; }
+  .disease-advice { grid-template-columns: 1fr; gap: 8px; }
+  .feature-placeholder { min-height: 240px; }
+
+  /* alerts / risks */
+  .risk-card-grid { grid-template-columns: 1fr; gap: 10px; }
+  .risk-card { padding: 14px; }
+
+  /* assistant */
+  .chat-messages { padding: 14px 12px; gap: 12px; }
+  .chat-message p { font-size: 11px; padding: 9px 11px; }
+  .chat-input { margin: 0 8px; }
+
+  /* questions */
+  .question-form { padding: 14px; }
+  .question-card { padding: 12px; }
+
+  /* map */
+  .leaflet-map { height: min(55vh, 400px); min-height: 320px; }
+
+  /* profile */
+  .profile-form { padding: 16px; }
+  .profile-photo-actions { flex-direction: column; align-items: flex-start; }
+
+  /* analytics */
+  .analytics-chart .chart-wrap { height: 190px; }
+
+  /* auth */
+  .auth-right { padding: 20px 16px; align-items: flex-start; padding-top: 32px; }
+  .auth-form-wrap { max-width: 100%; }
+  .auth-form-wrap h2 { font-size: 20px; }
+  .auth-form-wrap input { min-height: 44px; font-size: 16px; } /* 16px prevents iOS zoom */
+
+  /* panels */
+  .panel { padding: 14px; }
+  .panel.large-empty { min-height: 220px; }
+  .data-notes { flex-direction: column; gap: 8px; }
+
+  /* page heading */
+  .page-heading { gap: 10px; margin-bottom: 14px; }
+  .page-heading h1 { font-size: 21px; }
+  .section-title-row { margin-top: 18px; margin-bottom: 10px; }
+  .section-title-row h2 { font-size: 13px; }
+}
+
+/* ── TINY MOBILE (max 360px) ─────────────── */
+@media (max-width: 360px) {
+  .content { padding: 14px 10px 24px; }
+  .metric-grid { grid-template-columns: 1fr; }
+  .forecast-grid { grid-template-columns: 1fr 1fr; }
+  .irrigation-days { grid-template-columns: 1fr; }
+  .current-weather-stats { grid-template-columns: 1fr; }
+  .auth-form-wrap h2 { font-size: 19px; }
+}
+
 /* Dashboard visual refresh inspired by the supplied AgriCloud reference. */
 .brand { align-items: center; }
 .brand > span { display: flex; flex-direction: column; line-height: 1.15; }

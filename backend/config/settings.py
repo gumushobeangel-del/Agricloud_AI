@@ -23,8 +23,9 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    "cloudinary_storage",              # must be BEFORE django.contrib.staticfiles
     "django.contrib.staticfiles",
-    "cloudinary",  # must come AFTER django.contrib.staticfiles
+    "cloudinary",                      # must be AFTER django.contrib.staticfiles
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
