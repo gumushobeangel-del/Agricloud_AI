@@ -43,6 +43,8 @@ function App() {
   const [booting, setBooting] = useState(Boolean(localStorage.getItem("agri_access")));
   const [authError, setAuthError] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
+  // Always start with sidebar closed on mobile
+  useEffect(() => { setMobileNav(false); }, [page]);
   // Show landing page when no session exists and user hasn't clicked through yet.
   const [showLanding, setShowLanding] = useState(!localStorage.getItem("agri_access"));
 
