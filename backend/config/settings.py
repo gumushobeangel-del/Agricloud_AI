@@ -15,7 +15,7 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "local-development-key-change-before
 DEBUG = env_bool("DJANGO_DEBUG", True)
 if not DEBUG and (SECRET_KEY == "local-development-key-change-before-deploy" or SECRET_KEY.startswith("change-this")):
     raise RuntimeError("Set DJANGO_SECRET_KEY to a unique secret before running with DJANGO_DEBUG=False.")
-ALLOWED_HOSTS = [host.strip() for host in os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if host.strip()]
+ALLOWED_HOSTS = [host.strip() for host in os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,agricloud-ai.onrender.com").split(",") if host.strip()]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -127,7 +127,12 @@ REST_FRAMEWORK = {
 }
 SIMPLE_JWT = {"AUTH_HEADER_TYPES": ("Bearer",), "ACCESS_TOKEN_LIFETIME": __import__("datetime").timedelta(minutes=30)}
 SPECTACULAR_SETTINGS = {"TITLE": "AgriCloud AI API", "DESCRIPTION": "Farm management and NASA POWER climate intelligence.", "VERSION": "1.0.0"}
-CORS_ALLOWED_ORIGINS = [os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")]
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("FRONTEND_ORIGIN", "http://localhost:5173,https://agricloud-ai.vercel.app").split(",")
+    if origin.strip()
+]
+CORS_ALLOW_ALL_ORIGINS = env_bool("CORS_ALLOW_ALL_ORIGINS", False)
 
 # Email
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend" if os.getenv("EMAIL_HOST_USER") else "django.core.mail.backends.console.EmailBackend"

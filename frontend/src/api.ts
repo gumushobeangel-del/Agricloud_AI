@@ -221,9 +221,9 @@ export class ApiError extends Error {
 }
 
 // In development, Vite proxies /api → localhost:8000.
-// In production (Vercel), set VITE_API_BASE_URL to the Render backend URL
-// e.g. https://agricloud-ai.onrender.com
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "";
+// In production the backend runs on Render; VITE_API_BASE_URL overrides this.
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "")
+  ?? (import.meta.env.DEV ? "" : "https://agricloud-ai.onrender.com");
 
 const PUBLIC_PATHS = ["/auth/token/", "/auth/register/", "/auth/token/refresh/", "/auth/password-reset/"];
 
