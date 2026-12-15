@@ -1726,6 +1726,7 @@ body { background: #f5f7f2; color: var(--text); }
 .auth-left::after { background: radial-gradient(circle at 75% 45%, rgba(190,217,145,.16), transparent 34%); }
 .auth-brand .brand-mark { background: #82b867; }
 
+
 .landing-page { background: #f8faf6; }
 .landing-nav { max-width: 1320px; padding-top: 22px; padding-bottom: 22px; border-bottom-color: #e8ede5; }
 .landing-nav-brand { font-size: 19px; }
@@ -1774,4 +1775,121 @@ body { background: #f5f7f2; color: var(--text); }
   .metric-card { padding: 15px; }
   .landing-hero { padding: 44px 20px 58px; }
   .landing-hero-title { font-size: 42px; letter-spacing: -1.8px; }
+}
+
+@media (max-width: 820px) {
+  .sidebar { overflow-y: auto; overscroll-behavior: contain; }
+  .topbar { gap: 12px; }
+  .dashboard-top-greeting { min-width: 0; }
+  .topbar-actions { min-width: 0; gap: 7px; }
+  .searchbox { width: 150px; }
+  .searchbox kbd { display: none; }
+  .user-chip-copy, .user-chip > svg { display: none; }
+}
+
+@media (max-width: 620px) {
+  body { min-width: 320px; }
+  .topbar {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-areas: "menu title" "actions actions";
+    gap: 8px 10px;
+    height: auto;
+    min-height: 0;
+    padding: 10px 12px;
+  }
+  .mobile-menu { grid-area: menu; width: 40px; height: 40px; }
+  .dashboard-top-greeting, .breadcrumbs { grid-area: title; min-width: 0; }
+  .dashboard-top-greeting { gap: 8px; }
+  .dashboard-top-greeting strong,
+  .breadcrumbs strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dashboard-top-greeting strong { font-size: 12px; }
+  .dashboard-top-greeting small { display: none; }
+  .greeting-avatar { width: 34px !important; height: 34px !important; flex: 0 0 34px; }
+  .breadcrumbs { overflow: hidden; }
+  .topbar-actions {
+    grid-area: actions;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+  }
+  .searchbox { display: none; }
+  .notification-btn, .logout-btn, .top-add-farm, .user-chip {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 10px;
+  }
+  .user-chip { display: flex; }
+  .content { padding: 18px 12px 30px; }
+  .page-heading { gap: 9px; margin-bottom: 18px; }
+  .page-heading h1 { font-size: clamp(21px, 7vw, 24px); }
+  .page-heading p { font-size: 12px; line-height: 1.55; }
+  .page-heading > .button { width: 100%; min-height: 42px; }
+  .panel { padding: 16px; }
+  .metric-card { min-width: 0; min-height: 116px; padding: 13px; }
+  .metric-value { font-size: 22px; }
+  .farm-hero { border-radius: 14px; }
+  .reference-dashboard { gap: 11px; }
+  .reference-metric-copy small { font-size: 8px; }
+  .reference-metric-copy strong { font-size: clamp(13px, 4vw, 17px); }
+  .reference-weather-card { padding: 12px; }
+  .reference-current-weather { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 7px; }
+  .reference-temp strong { font-size: 26px; }
+  .reference-weather-facts { padding-left: 7px; }
+  .reference-forecast > div { padding: 6px 1px; }
+  .reference-forecast span { white-space: normal; text-align: center; }
+  .admin-reference-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .auth-right { padding: 24px 16px; }
+  .auth-form-wrap input,
+  .auth-form-wrap select,
+  .form-grid input,
+  .form-grid select,
+  .form-grid textarea,
+  .chat-input input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .chat-input { margin: 0; }
+  .chat-input .button { min-height: 44px; }
+  .landing-nav { gap: 10px; padding: 14px; }
+  .landing-nav-brand { gap: 7px; font-size: 16px; }
+  .landing-nav-brand .brand-mark { flex: 0 0 30px; }
+  .landing-nav-actions { gap: 0; }
+  .landing-nav-actions .button { min-height: 38px; padding: 0 11px; font-size: 10px; white-space: nowrap; }
+  .landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    min-height: 0;
+    padding: 40px 16px 42px;
+  }
+  .landing-hero-card { display: none; }
+  .landing-hero-eyebrow { align-items: flex-start; font-size: 9px; letter-spacing: 1px; line-height: 1.5; }
+  .landing-hero-title { margin-bottom: 15px; font-size: clamp(30px, 8.5vw, 38px); letter-spacing: -1.2px; }
+  .landing-hero-sub { margin-bottom: 20px; font-size: 14px; line-height: 1.65; }
+  .landing-hero-cta { align-items: stretch; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+  .landing-hero-cta .button { width: 100%; min-height: 44px; }
+  .landing-hero-checks { align-items: flex-start; flex-direction: column; gap: 9px; font-size: 11px; }
+  .landing-stats { padding: 0 14px; margin-bottom: 48px; }
+  .landing-stat { min-height: 94px; padding: 17px 8px; }
+  .landing-stat strong { font-size: 24px; }
+  .landing-stat span { font-size: 10px; line-height: 1.4; }
+  .landing-features, .landing-how, .landing-trust, .landing-cta-section { padding: 0 14px; margin-bottom: 48px; }
+  .landing-section-title { font-size: 23px; line-height: 1.25; }
+  .landing-section-sub { margin-bottom: 24px; font-size: 13px; }
+  .landing-feature-grid { gap: 10px; }
+  .landing-feature-card { padding: 16px; }
+  .landing-step { min-width: 0; padding: 20px; }
+  .landing-trust-inner { gap: 20px; padding: 20px 16px; }
+  .landing-cta-inner { padding: 38px 18px; }
+  .landing-cta-inner p { font-size: 13px; }
+  .landing-cta-inner .button { width: 100%; padding: 0 12px; font-size: 12px; }
+  .landing-footer { gap: 12px; padding: 20px 14px; font-size: 11px; }
 }
