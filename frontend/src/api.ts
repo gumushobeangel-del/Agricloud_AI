@@ -237,20 +237,30 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
     return fetch(`${API_BASE}/api${path}`, { ...options, headers });
   };
 
-  let response = await send(isPublic ? null : localStorage.getItem("agri_access"));
+  let response: Response;
+  try {
+    response = await send(isPublic ? null : localStorage.getItem("agri_access"));
+  } catch {
+    throw new ApiError("Cannot reach the server. Please check your connection and try again.", 0);
+  }
 
   // Only attempt a token refresh for protected endpoints that return 401.
   if (!isPublic && response.status === 401 && localStorage.getItem("agri_refresh")) {
-    const refreshResponse = await fetch(`${API_BASE}/api/auth/token/refresh/`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ refresh: localStorage.getItem("agri_refresh") }),
-    });
-    if (refreshResponse.ok) {
-      const tokens = (await refreshResponse.json()) as { access: string };
-      localStorage.setItem("agri_access", tokens.access);
-      response = await send(tokens.access);
-    } else {
+    try {
+      const refreshResponse = await fetch(`${API_BASE}/api/auth/token/refresh/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh: localStorage.getItem("agri_refresh") }),
+      });
+      if (refreshResponse.ok) {
+        const tokens = (await refreshResponse.json()) as { access: string };
+        localStorage.setItem("agri_access", tokens.access);
+        response = await send(tokens.access);
+      } else {
+        localStorage.removeItem("agri_access");
+        localStorage.removeItem("agri_refresh");
+      }
+    } catch {
       localStorage.removeItem("agri_access");
       localStorage.removeItem("agri_refresh");
     }
@@ -267,5 +277,10 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
     }
     throw new ApiError(message, response.status);
   }
-  return response.json() as Promise<T>;
+
+  try {
+    return await response.json() as T;
+  } catch {
+    throw new ApiError("The server returned an unexpected response. Please try again.", 0);
+  }
 }
