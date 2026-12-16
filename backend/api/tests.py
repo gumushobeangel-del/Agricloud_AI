@@ -85,6 +85,13 @@ class RegistrationTests(TestCase):
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.data["user"]["role"], "farmer")
         self.assertIn("access", response.data)
+        self.assertIn("refresh", response.data)
+        profile = self.client.get(
+            "/api/auth/me/",
+            HTTP_AUTHORIZATION=f"Bearer {response.data['access']}",
+        )
+        self.assertEqual(profile.status_code, 200)
+        self.assertEqual(profile.data["username"], "newfarmer")
 
     @override_settings(LLM_API_KEY="", LLM_MODEL="", AGRICULTURE_KNOWLEDGE_CONTEXT="")
     def test_assistant_requires_provider_configuration(self):
