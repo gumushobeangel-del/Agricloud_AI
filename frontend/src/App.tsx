@@ -108,24 +108,26 @@ function App() {
   async function register(data: Record<string, string>) {
     setShowLanding(false);
     setAuthError("");
-    const tokens = await api<{ access: string; refresh: string; user: User }>("/auth/register/", {
+    const result = await api<{ access: string; refresh: string; user: User }>("/auth/register/", {
       method: "POST", body: JSON.stringify(data),
     });
-    localStorage.setItem("agri_access", tokens.access);
-    localStorage.setItem("agri_refresh", tokens.refresh);
-    // Try up to 3 times to load the workspace — the Render backend may need
-    // a moment to wake up after the registration request.
-    for (let attempt = 0; attempt < 3; attempt++) {
-      await loadWorkspace();
-      if (localStorage.getItem("agri_access")) return; // success
-      // Wait before retrying
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      // Restore tokens for the retry (loadWorkspace clears them on failure)
-      localStorage.setItem("agri_access", tokens.access);
-      localStorage.setItem("agri_refresh", tokens.refresh);
+    localStorage.setItem("agri_access", result.access);
+    localStorage.setItem("agri_refresh", result.refresh);
+    // Use the user object returned directly from the register response so we
+    // never need a second round trip to /auth/me/ — this survives cold starts.
+    if (result.user) {
+      setUser(result.user);
+      setPage("overview");
+      setFarms([]);
+      setAuthError("");
+      setBooting(false);
+      // Load farms in the background without blocking navigation.
+      api<Farm[]>("/farms/").then(setFarms).catch(() => { /* farms load on next visit */ });
+      return;
     }
-    // All retries failed — still show a helpful message
-    throw new Error("Account created! The server is waking up. Please sign in with your new credentials.");
+    // Fallback if user not in response
+    await loadWorkspace();
+  }
   }
 
   async function signOut() {
