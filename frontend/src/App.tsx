@@ -45,6 +45,19 @@ function App() {
   const [mobileNav, setMobileNav] = useState(false);
   // Always start with sidebar closed on mobile
   useEffect(() => { setMobileNav(false); }, [page]);
+  useEffect(() => {
+    if (!mobileNav) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileNav(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [mobileNav]);
   // Show landing page when no session exists and user hasn't clicked through yet.
   const [showLanding, setShowLanding] = useState(!localStorage.getItem("agri_access"));
 
@@ -152,7 +165,10 @@ function App() {
     <div className="app-shell">
       {mobileNav && <button className="mobile-backdrop" aria-label="Close navigation" onClick={() => setMobileNav(false)} />}
       <aside className={`sidebar ${mobileNav ? "sidebar-open" : ""}`}>
-        <div className="brand"><div className="brand-mark"><Leaf size={18} fill="currentColor" /></div><span><strong>AgriCloud <i className="brand-ai">AI</i></strong><small className="brand-tagline">Smart farming. Better tomorrow.</small></span></div>
+        <div className="sidebar-mobile-heading">
+          <div className="brand"><div className="brand-mark"><Leaf size={18} fill="currentColor" /></div><span><strong>AgriCloud <i className="brand-ai">AI</i></strong><small className="brand-tagline">Smart farming. Better tomorrow.</small></span></div>
+          <button className="sidebar-close" aria-label="Close navigation" onClick={() => setMobileNav(false)}><X size={18} /></button>
+        </div>
         <div className="workspace-label">WORKSPACE</div>
         <nav className="side-nav" aria-label="Main navigation">
           {mainLinks.slice(0, 2).filter((item) => item.id !== "admin" || user.role === "admin").map((item) => <NavItem key={item.id} item={item} active={page === item.id} onClick={() => { setPage(item.id); setMobileNav(false); }} />)}
