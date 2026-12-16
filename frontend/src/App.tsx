@@ -128,7 +128,6 @@ function App() {
     // Fallback if user not in response
     await loadWorkspace();
   }
-  }
 
   async function signOut() {
     let notice = "";
