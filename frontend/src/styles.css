@@ -2315,3 +2315,20 @@ body { background: #f5f7f2; color: var(--text); }
     line-height: 1.25;
   }
 }
+
+.sidebar-signout {
+  margin-top: 6px;
+  color: #e7c7c1;
+}
+.sidebar-signout:hover {
+  color: #fff;
+  background: rgba(193, 76, 58, .17);
+}
+.profile-signout {
+  color: #a1261b;
+  border-color: #f0d4d1;
+}
+.profile-signout:hover {
+  color: #871d14;
+  background: #fff6f5;
+}
