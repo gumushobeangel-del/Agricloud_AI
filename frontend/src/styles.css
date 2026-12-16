@@ -1130,23 +1130,17 @@ select option { color: #111827; background: var(--surface); }
   .market-price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
-  .sidebar {
-    position: fixed; z-index: 30; top: 0; bottom: 0; left: -280px;
-    width: 270px; transition: left .25s cubic-bezier(.4,0,.2,1);
-    box-shadow: 4px 0 32px rgba(0,0,0,.18);
-  }
-  .sidebar:not(.sidebar-open) { left: -280px; }
-  .sidebar.sidebar-open { left: 0; }
-  .mobile-backdrop { display: block; position: fixed; z-index: 29; inset: 0; border: 0; background: rgba(0,0,0,.45); }
-  .mobile-menu { display: grid; }
-  .main-shell { width: 100%; }
-  .topbar { height: 60px; padding: 0 20px; }
-  .content { padding: 24px 20px 40px; }
+  .mobile-menu { display: none; }
+  .main-shell { width: 100%; min-width: 0; overflow-x: hidden; }
+  .topbar { height: 60px; padding: 0 16px; }
+  .content { padding: 20px 14px 40px; }
+  .sidebar { width: 200px; flex: 0 0 200px; min-height: 700px; overflow-y: auto; }
+  .sidebar .workspace-label, .sidebar .nav-section { font-size: 8px; }
+  .sidebar .nav-item { font-size: 11px; padding: 8px 8px; }
+  .season-card { display: none; }
   .dashboard-overview-grid { grid-template-columns: minmax(0, 1fr); }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-strip { grid-template-columns: 1.1fr .9fr; }
-  .hero-copy { padding: 20px; }
-  .hero-copy h2 { font-size: 21px; }
+  .hero-strip { grid-template-columns: 1fr; }
   .assistant-layout { grid-template-columns: minmax(0, 1fr); }
   .assistant-context { width: 100%; }
   .yield-content-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1156,8 +1150,7 @@ select option { color: #111827; background: var(--surface); }
   .feature-layout { grid-template-columns: minmax(0, 1fr); }
   .advisor-layout { grid-template-columns: minmax(0, 1fr); }
   .advisor-placeholder { min-height: 330px; }
-  /* dashboard reference grid */
-  .reference-metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reference-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dashboard-overview-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
@@ -1809,18 +1802,6 @@ body { background: #f5f7f2; color: var(--text); }
   color: #eaf3e7; border: 0; background: #172c20;
   box-shadow: 5px 0 24px rgba(19, 39, 26, .08);
   padding: 25px 15px 17px;
-}
-@media (max-width: 820px) {
-  .sidebar {
-    position: fixed; top: 0; height: 100%; min-height: 0;
-    left: -280px; z-index: 30; width: 270px;
-    transition: left .25s cubic-bezier(.4,0,.2,1);
-    box-shadow: 4px 0 32px rgba(0,0,0,.18);
-  }
-  .sidebar.sidebar-open { left: 0; }
-  .sidebar:not(.sidebar-open) { left: -280px; }
-  .main-shell { width: 100%; min-width: 0; }
-  .app-shell, .content { width: 100%; min-width: 0; }
 }
 .brand { color: #f4f8f0; }
 .brand-mark { background: #72a95b; box-shadow: 0 5px 16px rgba(114,169,91,.28); }
